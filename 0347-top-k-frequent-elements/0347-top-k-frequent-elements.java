@@ -3,8 +3,8 @@ class Solution {
         int[] res = new int[k] ;
           PriorityQueue<Pair> minHeap = new PriorityQueue<>(
             (a,b) -> {
-                if(a.second!=b.second) return b.second-a.second ; 
-                return a.first - b.first ; 
+                if(a.second!=b.second) return a.second-b.second ; 
+                return  a.first-b.first ; 
             }
         ) ; 
         Map<Integer , Integer> map = new HashMap<>() ; 
@@ -13,7 +13,8 @@ class Solution {
         }
         for(int key : map.keySet()){
             minHeap.add(new Pair(key , map.get(key))) ; 
-        }
+            if(minHeap.size()>k) minHeap.poll() ; 
+        } 
         for(int i = 0 ; i < k ; i++ ){
            res[i] = minHeap.poll().first ; 
         }
