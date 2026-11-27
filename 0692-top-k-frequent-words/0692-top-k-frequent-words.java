@@ -13,13 +13,13 @@ class Solution {
             map.put(words[i] , map.getOrDefault(words[i],0)+1) ; 
         }
         for(String key : map.keySet()){
-            minHeap.add(new Pair(key ,map.get(key) ));
-            
+            minHeap.add(new Pair(key ,map.get(key) ));    
         }
 
         for(int i = 0 ; i<k ; i++){
             list.add(minHeap.poll().first) ; 
         }
+       
         return list ; 
     }
 }
