@@ -21,9 +21,9 @@ class Solution {
             if(i==s.length()){
                 StringBuilder res = new StringBuilder() ; 
                 while(!stack.isEmpty()){
-                    res.insert(0 , stack.pop()) ; 
+                   res.append(stack.pop()) ;  
                 }
-                return res.toString() ; 
+                return res.reverse().toString() ; 
             }  
            
 
